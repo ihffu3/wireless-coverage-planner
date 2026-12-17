@@ -1,0 +1,442 @@
+{
+  "$defs": {
+    "Antenna": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "omni",
+            "sector"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "gainDbi": {
+          "maximum": 40,
+          "minimum": -30,
+          "title": "Gaindbi",
+          "type": "number"
+        },
+        "azimuthDeg": {
+          "exclusiveMaximum": 360,
+          "minimum": 0,
+          "title": "Azimuthdeg",
+          "type": "number"
+        },
+        "downtiltDeg": {
+          "maximum": 90,
+          "minimum": 0,
+          "title": "Downtiltdeg",
+          "type": "number"
+        },
+        "hpbwHDeg": {
+          "exclusiveMinimum": 0,
+          "title": "Hpbwhdeg",
+          "type": "number"
+        },
+        "hpbwVDeg": {
+          "exclusiveMinimum": 0,
+          "title": "Hpbwvdeg",
+          "type": "number"
+        },
+        "maxAttenuationDb": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Maxattenuationdb",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "gainDbi",
+        "azimuthDeg",
+        "downtiltDeg",
+        "hpbwHDeg",
+        "hpbwVDeg",
+        "maxAttenuationDb"
+      ],
+      "title": "Antenna",
+      "type": "object"
+    },
+    "Building": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        },
+        "baseZ": {
+          "minimum": 0,
+          "title": "Basez",
+          "type": "number"
+        },
+        "widthM": {
+          "exclusiveMinimum": 0,
+          "title": "Widthm",
+          "type": "number"
+        },
+        "depthM": {
+          "exclusiveMinimum": 0,
+          "title": "Depthm",
+          "type": "number"
+        },
+        "heightM": {
+          "exclusiveMinimum": 0,
+          "title": "Heightm",
+          "type": "number"
+        },
+        "yawDeg": {
+          "title": "Yawdeg",
+          "type": "number"
+        },
+        "obstructionLossDb": {
+          "minimum": 0,
+          "title": "Obstructionlossdb",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "x",
+        "y",
+        "baseZ",
+        "widthM",
+        "depthM",
+        "heightM",
+        "yawDeg",
+        "obstructionLossDb"
+      ],
+      "title": "Building",
+      "type": "object"
+    },
+    "Candidate": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        },
+        "z": {
+          "exclusiveMinimum": 0,
+          "maximum": 500,
+          "title": "Z",
+          "type": "number"
+        },
+        "allowedPowerDbm": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Allowedpowerdbm",
+          "type": "array"
+        },
+        "cost": {
+          "minimum": 0,
+          "title": "Cost",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "x",
+        "y",
+        "z",
+        "allowedPowerDbm",
+        "cost"
+      ],
+      "title": "Candidate",
+      "type": "object"
+    },
+    "RadioConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "frequencyHz": {
+          "maximum": 100000000000.0,
+          "minimum": 1000000.0,
+          "title": "Frequencyhz",
+          "type": "number"
+        },
+        "bandwidthHz": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000.0,
+          "title": "Bandwidthhz",
+          "type": "number"
+        },
+        "noiseFigureDb": {
+          "maximum": 30,
+          "minimum": 0,
+          "title": "Noisefiguredb",
+          "type": "number"
+        },
+        "receiverGainDbi": {
+          "maximum": 40,
+          "minimum": -30,
+          "title": "Receivergaindbi",
+          "type": "number"
+        },
+        "gridStepM": {
+          "maximum": 500,
+          "minimum": 0.5,
+          "title": "Gridstepm",
+          "type": "number"
+        },
+        "receiverHeightM": {
+          "maximum": 500,
+          "minimum": 0,
+          "title": "Receiverheightm",
+          "type": "number"
+        },
+        "rxThresholdDbm": {
+          "maximum": 100,
+          "minimum": -200,
+          "title": "Rxthresholddbm",
+          "type": "number"
+        },
+        "sinrThresholdDb": {
+          "maximum": 100,
+          "minimum": -100,
+          "title": "Sinrthresholddb",
+          "type": "number"
+        },
+        "model": {
+          "enum": [
+            "free-space",
+            "log-distance"
+          ],
+          "title": "Model",
+          "type": "string"
+        },
+        "pathLossExponent": {
+          "maximum": 6,
+          "minimum": 1,
+          "title": "Pathlossexponent",
+          "type": "number"
+        },
+        "referenceDistanceM": {
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Referencedistancem",
+          "type": "number"
+        }
+      },
+      "required": [
+        "frequencyHz",
+        "bandwidthHz",
+        "noiseFigureDb",
+        "receiverGainDbi",
+        "gridStepM",
+        "receiverHeightM",
+        "rxThresholdDbm",
+        "sinrThresholdDb",
+        "model",
+        "pathLossExponent",
+        "referenceDistanceM"
+      ],
+      "title": "RadioConfig",
+      "type": "object"
+    },
+    "Scene": {
+      "additionalProperties": false,
+      "properties": {
+        "widthM": {
+          "exclusiveMinimum": 0,
+          "maximum": 5000,
+          "title": "Widthm",
+          "type": "number"
+        },
+        "heightM": {
+          "exclusiveMinimum": 0,
+          "maximum": 5000,
+          "title": "Heightm",
+          "type": "number"
+        },
+        "buildings": {
+          "items": {
+            "$ref": "#/$defs/Building"
+          },
+          "maxItems": 200,
+          "title": "Buildings",
+          "type": "array"
+        },
+        "stations": {
+          "items": {
+            "$ref": "#/$defs/Station"
+          },
+          "maxItems": 200,
+          "title": "Stations",
+          "type": "array"
+        },
+        "candidates": {
+          "items": {
+            "$ref": "#/$defs/Candidate"
+          },
+          "maxItems": 100,
+          "title": "Candidates",
+          "type": "array"
+        }
+      },
+      "required": [
+        "widthM",
+        "heightM",
+        "buildings",
+        "stations",
+        "candidates"
+      ],
+      "title": "Scene",
+      "type": "object"
+    },
+    "Station": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        },
+        "z": {
+          "exclusiveMinimum": 0,
+          "maximum": 500,
+          "title": "Z",
+          "type": "number"
+        },
+        "enabled": {
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "txPowerDbm": {
+          "maximum": 60,
+          "minimum": -30,
+          "title": "Txpowerdbm",
+          "type": "number"
+        },
+        "feederLossDb": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Feederlossdb",
+          "type": "number"
+        },
+        "antenna": {
+          "$ref": "#/$defs/Antenna"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "x",
+        "y",
+        "z",
+        "enabled",
+        "txPowerDbm",
+        "feederLossDb",
+        "antenna"
+      ],
+      "title": "Station",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "maxLength": 80,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": 1,
+      "title": "Schemaversion",
+      "type": "integer"
+    },
+    "revision": {
+      "minimum": 0,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "createdAt": {
+      "title": "Createdat",
+      "type": "string"
+    },
+    "updatedAt": {
+      "title": "Updatedat",
+      "type": "string"
+    },
+    "scene": {
+      "$ref": "#/$defs/Scene"
+    },
+    "radioConfig": {
+      "$ref": "#/$defs/RadioConfig"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "schemaVersion",
+    "revision",
+    "createdAt",
+    "updatedAt",
+    "scene",
+    "radioConfig"
+  ],
+  "title": "Project",
+  "type": "object"
+}

@@ -1,0 +1,364 @@
+{
+  "id": "example-industrial",
+  "name": "工业园区",
+  "schemaVersion": 1,
+  "revision": 0,
+  "createdAt": "2026-10-01T00:00:00Z",
+  "updatedAt": "2026-10-01T00:00:00Z",
+  "scene": {
+    "widthM": 500.0,
+    "heightM": 260.0,
+    "buildings": [
+      {
+        "id": "building-01",
+        "name": "建筑 01",
+        "x": 83.333,
+        "y": 86.667,
+        "baseZ": 0.0,
+        "widthM": 32.0,
+        "depthM": 24.0,
+        "heightM": 12.0,
+        "yawDeg": 0.0,
+        "obstructionLossDb": 12.0
+      },
+      {
+        "id": "building-02",
+        "name": "建筑 02",
+        "x": 166.667,
+        "y": 86.667,
+        "baseZ": 0.0,
+        "widthM": 32.0,
+        "depthM": 24.0,
+        "heightM": 15.0,
+        "yawDeg": 15.0,
+        "obstructionLossDb": 13.0
+      },
+      {
+        "id": "building-03",
+        "name": "建筑 03",
+        "x": 250.0,
+        "y": 86.667,
+        "baseZ": 0.0,
+        "widthM": 32.0,
+        "depthM": 24.0,
+        "heightM": 18.0,
+        "yawDeg": 345.0,
+        "obstructionLossDb": 14.0
+      },
+      {
+        "id": "building-04",
+        "name": "建筑 04",
+        "x": 333.333,
+        "y": 86.667,
+        "baseZ": 0.0,
+        "widthM": 32.0,
+        "depthM": 24.0,
+        "heightM": 21.0,
+        "yawDeg": 90.0,
+        "obstructionLossDb": 15.0
+      },
+      {
+        "id": "building-05",
+        "name": "建筑 05",
+        "x": 416.667,
+        "y": 86.667,
+        "baseZ": 0.0,
+        "widthM": 32.0,
+        "depthM": 24.0,
+        "heightM": 12.0,
+        "yawDeg": 0.0,
+        "obstructionLossDb": 16.0
+      },
+      {
+        "id": "building-06",
+        "name": "建筑 06",
+        "x": 83.333,
+        "y": 173.333,
+        "baseZ": 0.0,
+        "widthM": 32.0,
+        "depthM": 24.0,
+        "heightM": 15.0,
+        "yawDeg": 15.0,
+        "obstructionLossDb": 17.0
+      },
+      {
+        "id": "building-07",
+        "name": "建筑 07",
+        "x": 166.667,
+        "y": 173.333,
+        "baseZ": 0.0,
+        "widthM": 32.0,
+        "depthM": 24.0,
+        "heightM": 18.0,
+        "yawDeg": 345.0,
+        "obstructionLossDb": 18.0
+      },
+      {
+        "id": "building-08",
+        "name": "建筑 08",
+        "x": 250.0,
+        "y": 173.333,
+        "baseZ": 0.0,
+        "widthM": 32.0,
+        "depthM": 24.0,
+        "heightM": 21.0,
+        "yawDeg": 90.0,
+        "obstructionLossDb": 19.0
+      },
+      {
+        "id": "building-09",
+        "name": "建筑 09",
+        "x": 333.333,
+        "y": 173.333,
+        "baseZ": 0.0,
+        "widthM": 32.0,
+        "depthM": 24.0,
+        "heightM": 12.0,
+        "yawDeg": 0.0,
+        "obstructionLossDb": 12.0
+      },
+      {
+        "id": "building-10",
+        "name": "建筑 10",
+        "x": 416.667,
+        "y": 173.333,
+        "baseZ": 0.0,
+        "widthM": 32.0,
+        "depthM": 24.0,
+        "heightM": 15.0,
+        "yawDeg": 15.0,
+        "obstructionLossDb": 13.0
+      }
+    ],
+    "stations": [
+      {
+        "id": "site-01",
+        "name": "人工基站 1",
+        "x": 10.0,
+        "y": 10.0,
+        "z": 20.0,
+        "enabled": true,
+        "txPowerDbm": 17.0,
+        "feederLossDb": 0.0,
+        "antenna": {
+          "kind": "omni",
+          "gainDbi": 2.0,
+          "azimuthDeg": 0.0,
+          "downtiltDeg": 0.0,
+          "hpbwHDeg": 360.0,
+          "hpbwVDeg": 180.0,
+          "maxAttenuationDb": 30.0
+        }
+      },
+      {
+        "id": "site-02",
+        "name": "人工基站 2",
+        "x": 100.0,
+        "y": 10.0,
+        "z": 20.0,
+        "enabled": true,
+        "txPowerDbm": 20.0,
+        "feederLossDb": 0.0,
+        "antenna": {
+          "kind": "omni",
+          "gainDbi": 2.0,
+          "azimuthDeg": 0.0,
+          "downtiltDeg": 0.0,
+          "hpbwHDeg": 360.0,
+          "hpbwVDeg": 180.0,
+          "maxAttenuationDb": 30.0
+        }
+      },
+      {
+        "id": "site-03",
+        "name": "人工基站 3",
+        "x": 200.0,
+        "y": 10.0,
+        "z": 20.0,
+        "enabled": true,
+        "txPowerDbm": 23.0,
+        "feederLossDb": 0.0,
+        "antenna": {
+          "kind": "omni",
+          "gainDbi": 2.0,
+          "azimuthDeg": 0.0,
+          "downtiltDeg": 0.0,
+          "hpbwHDeg": 360.0,
+          "hpbwVDeg": 180.0,
+          "maxAttenuationDb": 30.0
+        }
+      }
+    ],
+    "candidates": [
+      {
+        "id": "site-01",
+        "name": "候选点 01",
+        "x": 10.0,
+        "y": 10.0,
+        "z": 20.0,
+        "allowedPowerDbm": [
+          17.0,
+          20.0,
+          23.0
+        ],
+        "cost": 1.0
+      },
+      {
+        "id": "site-02",
+        "name": "候选点 02",
+        "x": 100.0,
+        "y": 10.0,
+        "z": 20.0,
+        "allowedPowerDbm": [
+          17.0,
+          20.0,
+          23.0
+        ],
+        "cost": 1.0
+      },
+      {
+        "id": "site-03",
+        "name": "候选点 03",
+        "x": 200.0,
+        "y": 10.0,
+        "z": 20.0,
+        "allowedPowerDbm": [
+          17.0,
+          20.0,
+          23.0
+        ],
+        "cost": 1.0
+      },
+      {
+        "id": "site-04",
+        "name": "候选点 04",
+        "x": 300.0,
+        "y": 10.0,
+        "z": 20.0,
+        "allowedPowerDbm": [
+          17.0,
+          20.0,
+          23.0
+        ],
+        "cost": 1.0
+      },
+      {
+        "id": "site-05",
+        "name": "候选点 05",
+        "x": 400.0,
+        "y": 10.0,
+        "z": 20.0,
+        "allowedPowerDbm": [
+          17.0,
+          20.0,
+          23.0
+        ],
+        "cost": 1.0
+      },
+      {
+        "id": "site-06",
+        "name": "候选点 06",
+        "x": 490.0,
+        "y": 10.0,
+        "z": 20.0,
+        "allowedPowerDbm": [
+          17.0,
+          20.0,
+          23.0
+        ],
+        "cost": 1.0
+      },
+      {
+        "id": "site-07",
+        "name": "候选点 07",
+        "x": 10.0,
+        "y": 250.0,
+        "z": 20.0,
+        "allowedPowerDbm": [
+          17.0,
+          20.0,
+          23.0
+        ],
+        "cost": 1.0
+      },
+      {
+        "id": "site-08",
+        "name": "候选点 08",
+        "x": 100.0,
+        "y": 250.0,
+        "z": 20.0,
+        "allowedPowerDbm": [
+          17.0,
+          20.0,
+          23.0
+        ],
+        "cost": 1.0
+      },
+      {
+        "id": "site-09",
+        "name": "候选点 09",
+        "x": 200.0,
+        "y": 250.0,
+        "z": 20.0,
+        "allowedPowerDbm": [
+          17.0,
+          20.0,
+          23.0
+        ],
+        "cost": 1.0
+      },
+      {
+        "id": "site-10",
+        "name": "候选点 10",
+        "x": 300.0,
+        "y": 250.0,
+        "z": 20.0,
+        "allowedPowerDbm": [
+          17.0,
+          20.0,
+          23.0
+        ],
+        "cost": 1.0
+      },
+      {
+        "id": "site-11",
+        "name": "候选点 11",
+        "x": 400.0,
+        "y": 250.0,
+        "z": 20.0,
+        "allowedPowerDbm": [
+          17.0,
+          20.0,
+          23.0
+        ],
+        "cost": 1.0
+      },
+      {
+        "id": "site-12",
+        "name": "候选点 12",
+        "x": 490.0,
+        "y": 250.0,
+        "z": 20.0,
+        "allowedPowerDbm": [
+          17.0,
+          20.0,
+          23.0
+        ],
+        "cost": 1.0
+      }
+    ]
+  },
+  "radioConfig": {
+    "frequencyHz": 2400000000.0,
+    "bandwidthHz": 20000000.0,
+    "noiseFigureDb": 7.0,
+    "receiverGainDbi": 0.0,
+    "gridStepM": 2.5,
+    "receiverHeightM": 1.5,
+    "rxThresholdDbm": -95.0,
+    "sinrThresholdDb": 5.0,
+    "model": "log-distance",
+    "pathLossExponent": 2.7,
+    "referenceDistanceM": 1.0
+  }
+}

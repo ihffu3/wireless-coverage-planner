@@ -1,0 +1,44 @@
+export type Antenna = { kind: 'omni' | 'sector'; gainDbi: number; azimuthDeg: number; downtiltDeg: number; hpbwHDeg: number; hpbwVDeg: number; maxAttenuationDb: number };
+export type Building = { id: string; name: string; x: number; y: number; baseZ: number; widthM: number; depthM: number; heightM: number; yawDeg: number; obstructionLossDb: number };
+export type Station = { id: string; name: string; x: number; y: number; z: number; enabled: boolean; txPowerDbm: number; feederLossDb: number; antenna: Antenna };
+export type Candidate = { id: string; name: string; x: number; y: number; z: number; allowedPowerDbm: number[]; cost: number };
+export type Project = { id: string; name: string; schemaVersion: 1; revision: number; createdAt: string; updatedAt: string; scene: { widthM: number; heightM: number; buildings: Building[]; stations: Station[]; candidates: Candidate[] }; radioConfig: { frequencyHz: number; bandwidthHz: number; noiseFigureDb: number; receiverGainDbi: number; gridStepM: number; receiverHeightM: number; rxThresholdDbm: number; sinrThresholdDb: number; model: 'free-space' | 'log-distance'; pathLossExponent: number; referenceDistanceM: number } };
+export type CoverageClass = 'covered' | 'rx-only-fail' | 'sinr-only-fail' | 'both-fail' | 'no-stations' | 'masked';
+export type BlindSpots = { analysisVersion: string; classes: Record<CoverageClass, { areaM2: number; pointCount: number; ratio: number | null }> };
+export type GridPoint = { coverageClass?: CoverageClass; xM: number; yM: number; zM: number; areaM2: number; valid: boolean; servingStationId: string | null; rxDbm: number | null; sinrDb: number | null; rateUpperBoundBps: number | null; covered: boolean };
+export type Stats = { blindSpots?: BlindSpots; status: 'ok' | 'no-valid-points' | 'no-stations'; coverageRatio: number | null; validAreaM2: number; coveredAreaM2: number; validPointCount: number; rxP10Dbm: number | null; sinrP10Db: number | null; rateP50Bps: number | null; stationCount: number; totalPowerMw: number };
+export type SimulationResult = { modelVersion: string; inputHash: string; commonInputHash: string; grid: { columns: number; rows: number; stepM: number; receiverHeightM: number }; points: GridPoint[]; stats: Stats };
+export type OptimizationRequest = { strategy?: 'legacy' | 'multistart'; seed?: number; startCount?: number; baselineId: string; maxStations: number; maxEvaluations: number; timeLimitSeconds: number; coverageTarget: number; tolerance: number };
+export type OptimizationTrace = { evaluation: number; stage: string; coverageRatio: number | null; sinrP10Db: number | null; totalPowerMw: number; cost: number; stationIds: string[] };
+export type OptimizationResult = { algorithmVersion?: string; strategy?: 'legacy' | 'multistart'; seed?: number; requestedStarts?: number; actualStarts?: number; budget?: { maxEvaluations: number; timeLimitSeconds: number; legacyEvaluations: number }; baselineId?: string; stations: Station[]; stats: Stats; baselineStats: Stats; baselineFeasible: boolean; fairComparison: boolean; comparisonNotes: string[]; feasible: boolean; targetReached: boolean; targetGap: number | null; improved: boolean; stopReason: string; evaluations: number; bestSoFarTrace: OptimizationTrace[]; result: SimulationResult };
+export type Experiment = { id: string; kind: 'simulation' | 'optimization'; inputHash: string; commonInputHash: string; projectId: string; inputSnapshot: Project; seed: number; softwareVersion: string; modelVersion: string; createdAt: string; status: 'succeeded'; summary: Stats; baselineId?: string; optimizationSettings?: OptimizationRequest };
+export type HelpPage = 'user-guide' | 'model' | 'limitations' | 'licenses' | 'about';
+export type HelpDocument = { title: string; markdown: string; softwareVersion: string; modelVersion: string };
+export type Job = { id: string; kind: 'simulation' | 'optimization'; status: 'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled' | 'interrupted'; progress: number; stage: string; experimentId: string | null; error: string | null };
+export type Example = { id: string; name: string; description: string };
+
+export type AnalysisThresholds = { coverageDifferencePp: number; validAreaDifferenceRatio: number };
+export type AnalysisGroupRequest = { kind: 'convergence' | 'height'; experimentIds: string[]; thresholds?: AnalysisThresholds };
+export type AnalysisLayer = { experimentId: string; inputHash: string; commonInputHash: string; gridStepM: number; receiverHeightM: number; stats: Stats };
+export type AnalysisDifference = { fromExperimentId: string; toExperimentId: string; coverageDifferencePp: number | null; validAreaDifferenceRatio: number | null; rxP10DifferenceDb: number | null; sinrP10DifferenceDb: number | null; rateP50DifferenceBps: number | null; withinThresholds: boolean };
+export type AnalysisGroup = { id: string; kind: 'convergence' | 'height'; createdAt: string; softwareVersion: string; modelVersion: string; analysisVersion: string; normalizedInputHash: string; thresholds: AnalysisThresholds; layers: AnalysisLayer[]; adjacentDifferences: AnalysisDifference[]; converged: boolean | null; limitations: string[] };
+export type AnalysisGroupSummary = Pick<AnalysisGroup, 'id' | 'kind' | 'createdAt' | 'analysisVersion' | 'converged'> & { layerCount: number };
+export type Measurement = { stationId: string; xM: number; yM: number; zM: number; frequencyHz: number; rxDbm: number; measurementKind: 'single-station-rx' };
+export type CalibrationMetrics = { biasDb: number; maeDb: number; rmseDb: number; rowCount: number; groupCount: number };
+export type CalibrationRecord = {
+  calibrationId: string; createdAt: string; softwareVersion: string; modelVersion: string; analysisVersion: string;
+  inputHash: string; measurementsHash: string; projectSnapshot: Project; rawMeasurements: Measurement[];
+  synthetic: boolean; fieldValidation: 'unverified';
+  fit: { originalExponent: number; fittedExponent: number; boundaryHit: boolean; minimum: number; maximum: number; distanceLogSpan: number; distinctDistanceCount: number; designSumSquares: number };
+  split: { seed: number; requestedValidationFraction: number; actualValidationFraction: number; trainingIndices: number[]; validationIndices: number[]; trainingGroupKeys: string[]; validationGroupKeys: string[] };
+  sampleCounts: { rows: number; groups: number; trainingRows: number; validationRows: number; trainingGroups: number; validationGroups: number };
+  metrics: { training: { before: CalibrationMetrics; after: CalibrationMetrics }; validation: { before: CalibrationMetrics; after: CalibrationMetrics } };
+  predictions: { index: number; groupKey: string; partition: 'training' | 'validation'; observedRxDbm: number; beforeRxDbm: number; afterRxDbm: number }[];
+  limitations: string[];
+};
+export type CalibrationRequest = { project: Project; measurements: Measurement[]; seed: number; validationFraction: number; synthetic: boolean };
+export type CalibrationSummary = Pick<CalibrationRecord, 'calibrationId' | 'createdAt' | 'synthetic' | 'fieldValidation'> & { fittedExponent: number; rowCount: number; groupCount: number };
+
+export type ExperimentSummary = Omit<Experiment, 'inputSnapshot'> & { projectName: string };
+export type ExperimentSummaryQuery = { limit?: number; cursor?: string; projectId?: string; kind?: Experiment['kind'] };
+export type ExperimentSummaryPage = { items: ExperimentSummary[]; nextCursor: string | null; snapshotAt: string };

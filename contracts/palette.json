@@ -1,0 +1,1 @@
+{"version":"sequential-v1","space":"sRGB","interpolation":"piecewise-linear","stops":["#440154","#3b528b","#21918c","#5ec962","#fde725"],"ranges":{"rxDbm":[-110,-40],"sinrDb":[-10,30],"rateUpperBoundBps":[0,200000000]},"mask":"#9ca3af","undefined":"#e5e7eb"}
