@@ -1,10 +1,14 @@
-# 3D wireless coverage planner
+<img src="docs/visual/banner.svg" width="100%" alt="3D wireless coverage planner" />
 
-[中文](README_CN.md) · [Model](docs/v1.1/model-spec.md) · [Benchmark](benchmark.py) · [MIT](LICENSE)
+<p align="center"><a href="README_CN.md">中文</a> &nbsp;·&nbsp; <a href="benchmark.py">Reproduce</a> &nbsp;·&nbsp; <a href="docs/v1.1/user-guide.md">Guide</a> &nbsp;·&nbsp; <a href="docs/v1.1/model-spec.md">Radio model</a> &nbsp;·&nbsp; <a href="LICENSE">MIT</a> &nbsp;·&nbsp; <a href="https://github.com/ihffu3">Yuchang Zhu</a></p>
 
-Where should three base stations go if a receiver needs **both usable power and enough SINR**? This local planning tool lets you edit buildings and candidate sites, compare coverage maps and trace a result back to the exact inputs.
+<h1 align="center">3D wireless coverage planner</h1>
 
-![Synthetic campus. Under the same three-site limit, the initial layout covers 45.12% of eligible area and the optimized layout covers 79.17%.](docs/campus.svg)
+<p align="center"><strong>45.12% → 79.17%</strong> campus coverage in simulation, with a limit of three base stations and 120 evaluations.</p>
+
+This local planning tool lets you edit buildings and candidate sites, compare coverage maps and trace a result back to the exact inputs.
+
+<img src="docs/campus.svg" width="100%" alt="Initial and optimized campus coverage, with buildings masked." />
 
 ## Reproduce the comparison
 

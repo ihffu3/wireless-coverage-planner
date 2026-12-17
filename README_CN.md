@@ -1,10 +1,14 @@
-# 三维无线网络覆盖仿真与基站部署优化
+<img src="docs/visual/banner.svg" width="100%" alt="三维无线网络覆盖仿真与基站部署优化" />
 
-[English](README.md) · [用户指南](docs/v1.1/user-guide.md) · [模型规格](docs/v1.1/model-spec.md) · [复现实验](benchmark.py)
+<p align="center"><a href="README.md">English</a> &nbsp;·&nbsp; <a href="benchmark.py">复现实验</a> &nbsp;·&nbsp; <a href="docs/v1.1/user-guide.md">使用指南</a> &nbsp;·&nbsp; <a href="docs/v1.1/model-spec.md">传播模型</a> &nbsp;·&nbsp; <a href="LICENSE">MIT</a> &nbsp;·&nbsp; <a href="https://github.com/ihffu3">祝宇畅</a></p>
 
-基站数量不变，调整站址和发射功率，能让多少室外区域同时满足接收功率和信干噪比要求？下图取自同一合成校园的两次仿真。青色表示达标，灰蓝色表示未达标，深色为建筑掩膜，黄色圆点为基站。
+<h1 align="center">三维无线网络覆盖仿真与基站部署优化</h1>
 
-![校园的初始与优化覆盖图，达标面积占比从 45.12% 提升至 79.17%](docs/campus.svg)
+<p align="center">合成校园覆盖率 <strong>45.12% → 79.17%</strong><br>最多部署 3 站，评估 120 次，联合选择站址与发射功率。</p>
+
+下图取自同一合成校园的两次仿真。青色表示达标，灰蓝色表示未达标，深色为建筑掩膜，黄色圆点为基站。
+
+<img src="docs/campus.svg" width="100%" alt="校园的初始与优化覆盖图，青色表示覆盖达标。" />
 
 ## 三组对照实验
 
